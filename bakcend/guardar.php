@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
         
         echo "<h3>¡Registro exitoso! La persona y su cuenta de usuario han sido creadas.</h3>";
-        echo "<a href='.../registro.html'>Volver al formulario</a>";
+        echo "<a href='.../frontend/registro.html'>Volver al formulario</a>";
 
     } catch (PDOException $e) {
         // Si algo falló en cualquier paso, deshacemos todos los cambios
@@ -51,15 +51,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             echo "<h3>Error al guardar los datos:</h3> " . $e->getMessage();
         }
-        echo "<a href='.../registro.html'>Intentarlo de nuevo</a>";
+        echo "<a href='../frontend/registro.html'>Intentarlo de nuevo</a>";
     }
 
 } else {
     // Cambia los enlaces HTML de error o éxito dentro de guardar.php:
-	echo "<a href='../registro.html'>Volver al formulario</a>";
+	echo "<a href='../frontend/registro.html'>Volver al formulario</a>";
 
 	// Y cambia la redirección del final del archivo:
-	header('Location: ../registro.html');
+	header('Location: ../frontend/registro.html');
     exit;
 }
 ?>
