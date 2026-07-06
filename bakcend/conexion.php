@@ -21,7 +21,7 @@ try {
     $pdo = new PDO($dsn, $user, $password, $options);
     
     // !!! QUÍTALE LAS DOS DIAGONALES A ESTA LÍNEA PARA QUE SE EJECUTE:
-    echo "¡Conexión exitosa a la base de datos!";
+    //echo "¡Conexión exitosa a la base de datos!";
     
 } catch (\PDOException $e) {
     // Si algo sale mal, detiene el script y muestra el error

@@ -14,15 +14,24 @@
         legend { font-weight: bold; color: #333; padding: 0 10px; }
         button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; }
         button:hover { background-color: #0056b3; }
+        
+        /* Estilos para el contenedor de alertas en el mismo HTML */
+        .alerta { padding: 10px; margin-bottom: 15px; border-radius: 4px; font-weight: bold; text-align: center; display: none; }
+        .exito { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: block; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; display: block; }
     </style>
 </head>
 <body>
 
 <div class="form-container">
     <h2>Registro de Usuario Completo</h2>
-    <form action="../bakcend/guardar.php" method="POST">
+    
+    <!-- Aquí se mostrará el mensaje sin cambiar de página -->
+    <div id="mensaje" class="alerta"></div>
+
+    <!-- Le asignamos un ID al formulario para controlarlo con JavaScript -->
+    <form id="formRegistro" action="../bakcend/guardar.php" method="POST">
         
-        <!-- SECCIÓN 1: DATOS PERSONALES -->
         <fieldset>
             <legend>Datos Personales</legend>
             <div class="form-group">
@@ -39,7 +48,6 @@
             </div>
         </fieldset>
 
-        <!-- SECCIÓN 2: DATOS DE CUENTA -->
         <fieldset>
             <legend>Datos de la Cuenta</legend>
             <div class="form-group">
@@ -65,6 +73,40 @@
         <button type="submit">Registrar Todo</button>
     </form>
 </div>
+
+<!-- Lógica JavaScript para enviar datos en segundo plano -->
+<script>
+document.getElementById('formRegistro').addEventListener('submit', function(e) {
+    e.preventDefault(); // Evita que la página se recargue o se mueva
+
+    const formulario = this;
+    const datos = new FormData(formulario);
+    const divMensaje = document.getElementById('mensaje');
+
+    // Enviamos los datos mediante Fetch API (AJAX moderno)
+    fetch(formulario.action, {
+        method: 'POST',
+        body: datos
+    })
+    .then(response => response.json()) // Esperamos una respuesta en formato JSON de PHP
+    .then(data => {
+        divMensaje.className = "alerta"; // Reiniciar clases
+        
+        if(data.status === 'success') {
+            divMensaje.classList.add('exito');
+            divMensaje.innerText = data.message;
+            formulario.reset(); // Limpia los campos del formulario tras el éxito
+        } else {
+            divMensaje.classList.add('error');
+            divMensaje.innerText = data.message;
+        }
+    })
+    .catch(error => {
+        divMensaje.className = "alerta error";
+        divMensaje.innerText = "Error de comunicación con el servidor.";
+    });
+});
+</script>
 
 </body>
 </html>
